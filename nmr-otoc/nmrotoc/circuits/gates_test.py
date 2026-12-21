@@ -54,6 +54,26 @@ def test_dipolar_gate():
 
         assert abs(np.trace(unitary.conj().T @ U_target) - 4) < 1e-6
 
+    # Edge cases: equal or near-equal onsite terms (|onsite_0 - onsite_1| < 2 * float_tol)
+    for onsite_0, onsite_1 in [(0.0, 0.0), (0.5, 0.5), (0.5 - 1e-10, 0.5), (0.5 + 1e-10, 0.5)]:
+        for coupling, J_coupling in [(1.0, 0.0), (0.0, 1.0), (-0.7, 0.4)]:
+            circuit = dipolar_gate(
+                dt,
+                q0,
+                q1,
+                coupling=coupling,
+                J_coupling=J_coupling,
+                onsite_0=onsite_0,
+                onsite_1=onsite_1,
+            )
+            unitary = circuit.unitary(qubit_order=[q1, q0])
+            dipolar_term = coupling * (ZZ - 0.5 * XX - 0.5 * YY)
+            H_term = J_coupling * (XX + YY + ZZ)
+            onsite_term = onsite_0 * IZ + onsite_1 * ZI
+            H = dipolar_term + H_term + onsite_term
+            U_target = scipy.linalg.expm(-1j * H)
+            assert abs(abs(np.trace(unitary.conj().T @ U_target)) - 4) < 1e-6
+
 
 def test_dq_gate_fsim():
     """Tests the my_gate function against the expected matrix."""

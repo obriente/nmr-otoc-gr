@@ -7,12 +7,7 @@ import os
 import numpy as np
 import tempfile
 
-from nmrotoc.chem.pdb.pdb_extraction import (
-    get_h_containing_pdb_ids,
-    parse_and_extract_atoms,
-    process_protein_files,
-)
-from nmrotoc.chem.pdb.pdb_extraction import (
+from nmrotoc.chem.pdb_extraction import (
     get_h_containing_pdb_ids,
     parse_and_extract_atoms,
     process_protein_files,

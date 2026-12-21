@@ -17,13 +17,7 @@ from nmrotoc.math.operators import (
     calculate_infidelity,
     calculate_expectation_value_error,
     calculate_otoc_error,
-    calculate_participation_ratio,
-    calculate_average_spacing_ratio,
     calculate_otoc_exact,
-    get_schrieffer_wolff_generator,
-    calculate_trace_with_pauli_string,
-    matrix_to_qubitoperator,
-    get_schrieffer_wolff_generator_matrix_transform,
 )
 
 num_qubits = 2
